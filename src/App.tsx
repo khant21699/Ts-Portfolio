@@ -40,7 +40,7 @@ function App() {
         <div className="flex items-center gap-3">
           <span className="font-display italic text-lg sm:text-xl">Khant</span>
           <span className="hidden sm:inline font-editorial text-[10px] uppercase tracking-[0.4em] opacity-70">
-            Frontend Developer
+            Fullstack Developer
           </span>
         </div>
         <span className="font-editorial text-[10px] uppercase tracking-[0.4em]">

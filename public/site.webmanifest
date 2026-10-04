@@ -1,7 +1,7 @@
 {
-  "name": "Khant — Senior Frontend Developer",
+  "name": "Khant — Senior Fullstack Developer",
   "short_name": "Khant.dev",
-  "description": "Portfolio of Khant — frontend developer crafting digital experiences with React, Next.js, Vue.js and TypeScript.",
+  "description": "Portfolio of Khant — fullstack developer crafting digital experiences with React, Next.js, Vue.js and TypeScript.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

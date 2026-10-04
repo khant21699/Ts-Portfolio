@@ -61,14 +61,14 @@ export default function Hero() {
           className="col-span-12 md:col-span-5"
         >
           <p className="font-display italic text-2xl sm:text-3xl leading-[1.15] text-[#ede5d0]">
-            Frontend developer crafting digital experiences with React,
+            Fullstack developer crafting digital experiences with React,
             Next.js, Vue.js and TypeScript.
           </p>
         </motion.div>
 
         <div className="col-span-12 md:col-span-3 md:col-start-7 flex flex-col gap-1 font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/70">
           <span>Currently</span>
-          <span className="text-[#ede5d0]">Senior Frontend Developer</span>
+          <span className="text-[#ede5d0]">Senior Fullstack Developer</span>
           <span>at Concepts Unlimited</span>
         </div>
 

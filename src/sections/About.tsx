@@ -24,12 +24,12 @@ const experience = [
   {
     role: "Senior Frontend Developer",
     company: "Concepts Unlimited Project Management Services",
-    period: "2024 / Now",
+    period: "2024 Apr - 2026 Sep",
   },
   {
     role: "Junior Developer",
     company: "Akiya Research",
-    period: "2023 / 2024",
+    period: "2022 Jan - 2024 Jan",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function About() {
           className="col-span-12 md:col-span-5 md:col-start-2 space-y-6 font-display text-xl sm:text-2xl leading-[1.35] text-[#ede5d0]"
         >
           <p>
-            I'm a Frontend Developer from Myanmar, currently based in Bangkok,
+            I'm a Fullstack Developer from Myanmar, currently based in Bangkok,
             Thailand. I turn ideas into elegant, user-centric digital
             experiences.
           </p>
