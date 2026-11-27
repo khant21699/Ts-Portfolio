@@ -1,15 +1,20 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Pages } from "../shared";
-import EvoGym from "../assets/EvoGym.png";
-import Netflix from "../assets/Netflix.png";
-import Portfolio from "../assets/Portfolio.png";
-import RNMovie from "../assets/RNMovie.png";
-import News from "../assets/NewsApp.png";
-import Food from "../assets/FoodRecipe.png";
-import PleasureDomes from "../assets/pleasuredomes.png";
-import PleasureDome from "../assets/pleasuredome.png";
-import RabbitReader from "../assets/rabbit-reader.jpg";
+import ProjectModal from "./ProjectModal";
+import {
+  personalProjects,
+  type PersonalProject,
+} from "../data/personalProjects";
+import EvoGym from "../assets/EvoGym.webp";
+import Netflix from "../assets/Netflix.webp";
+import Portfolio from "../assets/Portfolio.webp";
+import RNMovie from "../assets/RNMovie.webp";
+import News from "../assets/NewsApp.webp";
+import Food from "../assets/FoodRecipe.webp";
+import PleasureDomes from "../assets/pleasuredomes.webp";
+import PleasureDome from "../assets/pleasuredome.webp";
+import RabbitReader from "../assets/rabbit-reader.webp";
 
 type Project = {
   title: string;
@@ -24,12 +29,13 @@ type Project = {
 
 const featured: Project[] = [
   {
-    title: "Rabbit Reader",
+    title: "pleasuredome.ai",
     description:
-      "An AI-powered teaching assistant by Urvin.AI that answers student questions on assigned reading material and guides them through assignments by linking concepts across the text. Includes secure PDF viewing, text and graphics extraction, custom glossaries, and efficient n-gram processing.",
-    techs: ["AI/ML", "PDF Processing", "Document Management", "Secure Access"],
-    image: RabbitReader,
-    year: "2025",
+      "Companion product to pleasuredomes.ai. A subscription platform built around AI Influencers, where fans follow individual AI creators, chat with them privately, and unlock exclusive posts and personalized content.",
+    techs: ["AI/ML", "Subscriptions", "Conversational UI", "Persona Design"],
+    image: PleasureDome,
+    liveUrl: "https://www.pleasuredome.ai/",
+    year: "2024",
     role: "Frontend Engineer",
   },
   {
@@ -43,13 +49,12 @@ const featured: Project[] = [
     role: "Frontend Engineer",
   },
   {
-    title: "pleasuredome.ai",
+    title: "Rabbit Reader",
     description:
-      "Companion product to pleasuredomes.ai. A subscription platform built around AI Influencers, where fans follow individual AI creators, chat with them privately, and unlock exclusive posts and personalized content.",
-    techs: ["AI/ML", "Subscriptions", "Conversational UI", "Persona Design"],
-    image: PleasureDome,
-    liveUrl: "https://www.pleasuredome.ai/",
-    year: "2024",
+      "An AI-powered teaching assistant by Urvin.AI that answers student questions on assigned reading material and guides them through assignments by linking concepts across the text. Includes secure PDF viewing, text and graphics extraction, custom glossaries, and efficient n-gram processing.",
+    techs: ["AI/ML", "PDF Processing", "Document Management", "Secure Access"],
+    image: RabbitReader,
+    year: "2025",
     role: "Frontend Engineer",
   },
 ];
@@ -149,9 +154,17 @@ export default function Projects() {
         A few things I've shipped.
       </motion.h2>
 
+      <GroupLabel>Professional Work</GroupLabel>
       <div className="space-y-32 mb-32">
         {featured.map((p, i) => (
-          <FeaturedProject key={p.title} project={p} index={i} />
+          <FeaturedProject key={p.title} project={p} code={`F/0${i + 1}`} flip={i % 2 === 1} />
+        ))}
+      </div>
+
+      <GroupLabel>Personal Projects</GroupLabel>
+      <div className="space-y-32 mb-32">
+        {personalProjects.map((p, i) => (
+          <PersonalEntry key={p.title} project={p} index={i} />
         ))}
       </div>
 
@@ -171,14 +184,51 @@ export default function Projects() {
   );
 }
 
-function FeaturedProject({
+function GroupLabel({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-center gap-4 mb-16">
+      <h3 className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
+        {children}
+      </h3>
+      <span className="h-px flex-1 bg-[#ede5d0]/15" />
+    </div>
+  );
+}
+
+function PersonalEntry({
   project,
   index,
 }: {
-  project: Project;
+  project: PersonalProject;
   index: number;
 }) {
-  const flip = index % 2 === 1;
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <FeaturedProject
+        project={project}
+        code={`P/0${index + 1}`}
+        flip={index % 2 === 1}
+        onDetails={() => setOpen(true)}
+      />
+      {open && (
+        <ProjectModal project={project} onClose={() => setOpen(false)} />
+      )}
+    </>
+  );
+}
+
+function FeaturedProject({
+  project,
+  code,
+  flip,
+  onDetails,
+}: {
+  project: Project;
+  code: string;
+  flip: boolean;
+  onDetails?: () => void;
+}) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 60 }}
@@ -192,25 +242,42 @@ function FeaturedProject({
           flip ? "md:col-start-6 md:order-2" : "md:col-start-1"
         }`}
       >
-        <a
-          href={project.liveUrl ?? "#"}
-          target={project.liveUrl ? "_blank" : undefined}
-          rel="noopener noreferrer"
-          className="group block relative overflow-hidden bg-[#ede5d0]/5"
-        >
-          <img
-            src={project.image}
-            alt={project.title}
-            loading="lazy"
-            decoding="async"
-            className="w-full aspect-[4/3] object-cover sm:grayscale sm:group-hover:grayscale-0 transition-[filter,transform] duration-700 group-hover:scale-[1.02]"
-          />
-          {project.liveUrl && (
-            <span className="absolute bottom-4 right-4 font-editorial text-[10px] uppercase tracking-[0.4em] text-[#0a0a0e] bg-[#ede5d0]/80 px-3 py-1.5">
-              Visit ↗
-            </span>
-          )}
-        </a>
+        {onDetails ? (
+          <button
+            type="button"
+            onClick={onDetails}
+            aria-label={`View details of ${project.title}`}
+            className={coverClass}
+          >
+            <img
+              src={project.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`${imageClass} aspect-video sm:grayscale sm:group-hover:grayscale-0`}
+            />
+          </button>
+        ) : (
+          <a
+            href={project.liveUrl ?? "#"}
+            target={project.liveUrl ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className={coverClass}
+          >
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              decoding="async"
+              className={`${imageClass} aspect-[4/3]`}
+            />
+            {project.liveUrl && (
+              <span className="absolute bottom-4 right-4 font-editorial text-[10px] uppercase tracking-[0.4em] text-[#0a0a0e] bg-[#ede5d0]/80 px-3 py-1.5">
+                Visit ↗
+              </span>
+            )}
+          </a>
+        )}
       </div>
 
       <div
@@ -219,11 +286,11 @@ function FeaturedProject({
         } space-y-6`}
       >
         <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-          {`F/0${index + 1}`}
+          {code}
         </div>
-        <h3 className="font-display text-3xl sm:text-4xl leading-[1.05] tracking-[-0.02em]">
+        <h4 className="font-display text-3xl sm:text-4xl leading-[1.05] tracking-[-0.02em]">
           {project.title}
-        </h3>
+        </h4>
         <p className="font-body text-[#ede5d0]/75 leading-relaxed">
           {project.description}
         </p>
@@ -235,10 +302,24 @@ function FeaturedProject({
         <div className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
           Role / {project.role}
         </div>
+        {onDetails && (
+          <button
+            type="button"
+            onClick={onDetails}
+            className="font-editorial text-[10px] uppercase tracking-[0.3em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors"
+          >
+            View details →
+          </button>
+        )}
       </div>
     </motion.article>
   );
 }
+
+const coverClass =
+  "group block w-full relative overflow-hidden bg-[#ede5d0]/5";
+const imageClass =
+  "w-full object-cover transition-[filter,transform] duration-700 group-hover:scale-[1.02]";
 
 function ArchiveRow({ project }: { project: Project }) {
   const [hover, setHover] = useState(false);

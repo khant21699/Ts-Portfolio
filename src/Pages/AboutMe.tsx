@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Pages } from "../shared";
-import BG from "../assets/BG.png";
-import Dots from "../assets/Dots.png";
+import BG from "../assets/BG.webp";
+import Dots from "../assets/Dots.webp";
 import Capsule from "../Components/capsule/Capsule";
 import { techStackData } from "../data/techStackData";
 import TechStackItem from "../Components/TechStack/TechStackItem";

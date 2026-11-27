@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import Avatar from "../assets/Avatar.png";
-import BG from "../assets/BG.png";
-import Dots from "../assets/Dots.png";
+import Avatar from "../assets/Avatar.webp";
+import BG from "../assets/BG.webp";
+import Dots from "../assets/Dots.webp";
 import { Pages } from "../shared";
 
 type Props = {

@@ -22,7 +22,7 @@ const education = [
 
 const experience = [
   {
-    role: "Senior Frontend Developer",
+    role: "Senior Fullstack Developer",
     company: "Concepts Unlimited Project Management Services",
     period: "2024 Apr - 2026 Sep",
   },

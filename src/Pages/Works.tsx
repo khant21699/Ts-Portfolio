@@ -1,12 +1,12 @@
 import React from "react";
 import { Pages } from "../shared";
 import WorksCards from "./WorksCards";
-import EvoGym from "../assets/EvoGym.png";
-import Netflix from "../assets//Netflix.png";
-import Portfolio from "../assets/Portfolio.png";
-import RNMovie from "../assets/RNMovie.png";
-import News from "../assets/NewsApp.png";
-import Food from "../assets/FoodRecipe.png";
+import EvoGym from "../assets/EvoGym.webp";
+import Netflix from "../assets//Netflix.webp";
+import Portfolio from "../assets/Portfolio.webp";
+import RNMovie from "../assets/RNMovie.webp";
+import News from "../assets/NewsApp.webp";
+import Food from "../assets/FoodRecipe.webp";
 
 import { motion } from "framer-motion";
 
