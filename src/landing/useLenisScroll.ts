@@ -1,6 +1,11 @@
 import { useEffect, type MutableRefObject } from "react";
 import Lenis from "lenis";
-import { scrollProgress, scrollVelocity, scrollRaw } from "./scrollState";
+import {
+  scrollProgress,
+  scrollVelocity,
+  scrollRaw,
+  heroDistance,
+} from "./scrollState";
 
 type LenisScrollEvent = {
   scroll: number;
@@ -12,6 +17,20 @@ type LenisInternal = {
   animatedScroll: number;
   targetScroll: number;
 };
+
+let activeLenis: Lenis | null = null;
+
+/** Jump to a section in the first copy of the page. */
+export function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (activeLenis) activeLenis.scrollTo(top, { immediate: reduced });
+  else window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+}
 
 /**
  * Seamless infinite scroll loop, on every device.
@@ -38,6 +57,14 @@ export function useLenisScroll(
       loopHeight = el.getBoundingClientRect().height;
     };
     measure();
+
+    // 0 on either copy of the hero, 1 once a screen away from both.
+    const setHeroDistance = (y: number) => {
+      const away = loopHeight > 0 ? Math.min(y, loopHeight - y) : y;
+      heroDistance.set(
+        Math.max(0, Math.min(1, away / (window.innerHeight * 0.8)))
+      );
+    };
 
     const ro = new ResizeObserver(measure);
     if (loopRef.current) ro.observe(loopRef.current);
@@ -84,6 +111,7 @@ export function useLenisScroll(
         scrollProgress.set(wrapped);
         scrollVelocity.set(v);
         scrollRaw.set(y);
+        setHeroDistance(y);
         lastY = y;
         lastT = t;
       };
@@ -128,9 +156,11 @@ export function useLenisScroll(
       scrollProgress.set(wrapped);
       scrollVelocity.set(e.velocity);
       scrollRaw.set(e.scroll);
+      setHeroDistance(e.scroll);
     };
 
     lenis.on("scroll", onScroll);
+    activeLenis = lenis;
 
     return () => {
       window.clearTimeout(measureTimer);
@@ -138,6 +168,7 @@ export function useLenisScroll(
       window.removeEventListener("resize", measure);
       lenis.off("scroll", onScroll);
       lenis.destroy();
+      activeLenis = null;
     };
   }, [loopRef]);
 }

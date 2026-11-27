@@ -1,6 +1,6 @@
 import { type ComponentType } from "react";
 import { motion, useTransform } from "framer-motion";
-import { scrollProgress } from "./scrollState";
+import { heroDistance, scrollProgress } from "./scrollState";
 
 /**
  * Backdrop for the whole page.
@@ -20,6 +20,9 @@ export function Scene({ tunnel: Tunnel }: { tunnel: ComponentType | null }) {
   const ringSpin = useTransform(scrollProgress, [0, 1], [0, 24]);
   // Grid drifts the opposite way for a cheap parallax split.
   const gridShift = useTransform(scrollProgress, [0, 1], [0, -60]);
+
+  // Full strength behind the hero, softer elsewhere; text has its own surface.
+  const dim = useTransform(heroDistance, [0, 1], [0, 0.3]);
 
   // Cross-fade: the CSS ornaments retire once the shader is carrying the depth.
   const cssLayers = Tunnel ? 0 : 1;
@@ -85,6 +88,9 @@ export function Scene({ tunnel: Tunnel }: { tunnel: ComponentType | null }) {
 
       {/* Inky wash so the editorial type stays readable over either layer. */}
       <div style={{ position: "absolute", inset: 0, background: "rgba(10,10,14,0.28)" }} />
+      <motion.div
+        style={{ position: "absolute", inset: 0, background: "#0a0a0e", opacity: dim }}
+      />
     </div>
   );
 }

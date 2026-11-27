@@ -7,18 +7,6 @@ export default function Contact() {
       id={Pages.Contact}
       className="relative px-5 sm:px-10 py-32 sm:py-44"
     >
-      <div className="grid grid-cols-12 gap-4 mb-20">
-        <div className="col-span-12 md:col-span-6 flex items-baseline gap-3">
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            03 / Contact
-          </span>
-          <span className="h-px w-10 bg-[#ede5d0]/30" />
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            Say hi
-          </span>
-        </div>
-      </div>
-
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -37,13 +25,13 @@ export default function Contact() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-          className="col-span-12 md:col-span-5 md:col-start-2 space-y-6"
+          className="col-span-12 md:col-span-5 md:col-start-2 self-start reading-surface space-y-6"
         >
           <p className="font-display text-xl sm:text-2xl leading-[1.35] text-[#ede5d0]">
             Currently available for freelance work and full-time opportunities.
             Tell me about the idea and we can take it from there.
           </p>
-          <p className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
+          <p className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
             Replies within 24 hours · Open for new work
           </p>
         </motion.div>
@@ -53,7 +41,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-          className="col-span-12 md:col-span-4 md:col-start-8 space-y-10"
+          className="col-span-12 md:col-span-4 md:col-start-8 reading-surface space-y-10"
         >
           <ContactRow
             label="Email"
@@ -85,11 +73,11 @@ export default function Contact() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="mt-32 pt-10 border-t border-[#ede5d0]/15 grid grid-cols-12 gap-4 items-end"
       >
-        <div className="col-span-12 md:col-span-6 font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
+        <div className="col-span-12 md:col-span-6 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
           © {new Date().getFullYear()} Khant. Built with React, Three.js & TypeScript.
         </div>
-        <div className="col-span-12 md:col-span-6 md:text-right font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
-          Thanks for scrolling.
+        <div className="col-span-12 md:col-span-6 md:text-right font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
+          Keep scrolling to start again ↓
         </div>
       </motion.div>
     </section>
@@ -117,7 +105,7 @@ function ContactRow({
     : {};
   return (
     <div className="border-t border-[#ede5d0]/15 pt-4 group">
-      <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/55 mb-2">
+      <div className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 mb-2">
         {label}
       </div>
       <Tag
@@ -127,7 +115,7 @@ function ContactRow({
         {value} {href && <span className="text-base align-middle">↗</span>}
       </Tag>
       {sub && (
-        <div className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/50 mt-2">
+        <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 mt-2">
           {sub}
         </div>
       )}

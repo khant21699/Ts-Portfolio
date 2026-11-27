@@ -31,3 +31,13 @@ export const techStackData: TechStackItem[] = [
   { text: "Git", Icon: FaGitAlt },
   { text: "Figma", Icon: FaFigma },
 ];
+
+export const stackGroups = [
+  {
+    group: "Interface",
+    items: ["TypeScript", "React", "Next.js", "Vue.js", "Redux", "Tailwind CSS"],
+  },
+  { group: "Backend", items: ["Node.js", "Express", "Python", "FastAPI"] },
+  { group: "Data", items: ["PostgreSQL", "pgvector"] },
+  { group: "AI", items: ["Claude", "OpenAI-compatible APIs", "Ollama"] },
+];

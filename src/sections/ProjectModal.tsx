@@ -3,9 +3,9 @@ import { createPortal } from "react-dom";
 import type { PersonalProject } from "../data/personalProjects";
 
 const label =
-  "font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60";
+  "font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75";
 const button =
-  "font-editorial text-[10px] uppercase tracking-[0.3em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors";
+  "font-editorial text-xs uppercase tracking-[0.15em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors";
 
 export default function ProjectModal({
   project,

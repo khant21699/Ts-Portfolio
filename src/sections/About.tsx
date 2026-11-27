@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Pages } from "../shared";
-import { techStackData } from "../data/techStackData";
+import { stackGroups } from "../data/techStackData";
 
 const education = [
   {
@@ -39,18 +39,6 @@ export default function About() {
       id={Pages.AboutMe}
       className="relative px-5 sm:px-10 py-32 sm:py-44"
     >
-      <div className="grid grid-cols-12 gap-4 mb-20">
-        <div className="col-span-12 md:col-span-6 flex items-baseline gap-3">
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            01 / About
-          </span>
-          <span className="h-px w-10 bg-[#ede5d0]/30" />
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            Background
-          </span>
-        </div>
-      </div>
-
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -67,19 +55,18 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-          className="col-span-12 md:col-span-5 md:col-start-2 space-y-6 font-display text-xl sm:text-2xl leading-[1.35] text-[#ede5d0]"
+          className="col-span-12 md:col-span-5 md:col-start-2 self-start reading-surface space-y-6 font-display text-xl sm:text-2xl leading-[1.35] text-[#ede5d0]"
         >
           <p>
             I'm a Fullstack Developer from Myanmar, currently based in Bangkok,
-            Thailand. I turn ideas into elegant, user-centric digital
-            experiences.
+            Thailand. I work on AI-powered products, from teaching assistants
+            to support tools.
           </p>
           <p className="text-[#ede5d0]/80">
-            With expertise in React, Next.js, Vue.js, and TypeScript, I build
-            scalable applications that combine beautiful design with robust
-            functionality.
+            I build the interface with React, Next.js or Vue.js, the API and
+            database behind it, and take it through to deployment.
           </p>
-          <p className="font-editorial not-italic text-sm uppercase tracking-[0.3em] text-[#ede5d0]/60 pt-4">
+          <p className="font-editorial not-italic text-sm uppercase tracking-[0.15em] text-[#ede5d0]/75 pt-4">
             "Make it work, make it right, make it fast."
           </p>
         </motion.div>
@@ -89,32 +76,29 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-          className="col-span-12 md:col-span-4 md:col-start-9"
+          className="col-span-12 md:col-span-4 md:col-start-9 reading-surface"
         >
-          <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60 mb-6">
+          <div className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 mb-6">
             Tech Stack
           </div>
-          <ul className="grid grid-cols-2 gap-y-3">
-            {techStackData.map((tech, i) => (
-              <motion.li
-                key={tech.text}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ delay: i * 0.04, duration: 0.5 }}
-                className="flex items-center gap-3 text-[#ede5d0]"
-              >
-                <tech.Icon className="text-lg opacity-70" />
-                <span className="font-display text-base">{tech.text}</span>
-              </motion.li>
+          <dl className="divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
+            {stackGroups.map((g) => (
+              <div key={g.group} className="py-4 space-y-1.5">
+                <dt className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75">
+                  {g.group}
+                </dt>
+                <dd className="font-display text-lg leading-snug">
+                  {g.items.join(", ")}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </motion.div>
       </div>
 
       <div className="grid grid-cols-12 gap-4 mt-32">
-        <div className="col-span-12 md:col-span-5 md:col-start-2">
-          <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60 mb-8">
+        <div className="col-span-12 md:col-span-5 md:col-start-2 self-start reading-surface">
+          <div className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 mb-8">
             Experience
           </div>
           <ul className="divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
@@ -131,11 +115,11 @@ export default function About() {
                   <div className="font-display text-xl sm:text-2xl leading-tight">
                     {exp.role}
                   </div>
-                  <div className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60 mt-2">
+                  <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 mt-2">
                     {exp.company}
                   </div>
                 </div>
-                <span className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/70 shrink-0">
+                <span className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 shrink-0">
                   {exp.period}
                 </span>
               </motion.li>
@@ -143,8 +127,8 @@ export default function About() {
           </ul>
         </div>
 
-        <div className="col-span-12 md:col-span-5 md:col-start-8">
-          <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60 mb-8">
+        <div className="col-span-12 md:col-span-5 md:col-start-8 self-start reading-surface">
+          <div className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 mb-8">
             Education
           </div>
           <ul className="divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
@@ -161,11 +145,11 @@ export default function About() {
                   <div className="font-display text-xl sm:text-2xl leading-tight">
                     {edu.degree}
                   </div>
-                  <div className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60 mt-2">
+                  <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 mt-2">
                     {edu.institution}
                   </div>
                 </div>
-                <span className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/70 shrink-0">
+                <span className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 shrink-0">
                   {edu.year}
                 </span>
               </motion.li>

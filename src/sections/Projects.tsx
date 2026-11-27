@@ -25,6 +25,7 @@ type Project = {
   githubUrl?: string;
   year: string;
   role: string;
+  nsfw?: boolean;
 };
 
 const featured: Project[] = [
@@ -35,6 +36,7 @@ const featured: Project[] = [
     techs: ["AI/ML", "Subscriptions", "Conversational UI", "Persona Design"],
     image: PleasureDome,
     liveUrl: "https://www.pleasuredome.ai/",
+    nsfw: true,
     year: "2024",
     role: "Frontend Engineer",
   },
@@ -45,6 +47,7 @@ const featured: Project[] = [
     techs: ["AI/ML", "Character Creation", "Chat System", "User Interface"],
     image: PleasureDomes,
     liveUrl: "https://www.pleasuredomes.ai/",
+    nsfw: true,
     year: "2024",
     role: "Frontend Engineer",
   },
@@ -127,23 +130,12 @@ const archive: Project[] = [
 ];
 
 export default function Projects() {
+  const [showOlder, setShowOlder] = useState(false);
   return (
     <section
       id={Pages.Works}
       className="relative px-5 sm:px-10 py-32 sm:py-44"
     >
-      <div className="grid grid-cols-12 gap-4 mb-20">
-        <div className="col-span-12 md:col-span-6 flex items-baseline gap-3">
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            02 / Works
-          </span>
-          <span className="h-px w-10 bg-[#ede5d0]/30" />
-          <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-            Selected Projects
-          </span>
-        </div>
-      </div>
-
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -154,40 +146,147 @@ export default function Projects() {
         A few things I've shipped.
       </motion.h2>
 
+      <GroupLabel>Featured · Personal project</GroupLabel>
+      <Spotlight project={spotlight} />
+
       <GroupLabel>Professional Work</GroupLabel>
+      <div className="grid md:grid-cols-2 gap-x-6 gap-y-20 mb-32">
+        {featured
+          .filter((p) => p.nsfw)
+          .map((p) => (
+            <CompactProject key={p.title} project={p} />
+          ))}
+      </div>
       <div className="space-y-32 mb-32">
-        {featured.map((p, i) => (
-          <FeaturedProject key={p.title} project={p} code={`F/0${i + 1}`} flip={i % 2 === 1} />
-        ))}
+        {featured
+          .filter((p) => !p.nsfw)
+          .map((p) => (
+            <FeaturedProject key={p.title} project={p} flip={false} />
+          ))}
       </div>
 
       <GroupLabel>Personal Projects</GroupLabel>
       <div className="space-y-32 mb-32">
-        {personalProjects.map((p, i) => (
-          <PersonalEntry key={p.title} project={p} index={i} />
+        {otherPersonal.map((p) => (
+          <PersonalEntry key={p.title} project={p} />
         ))}
       </div>
 
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 md:col-span-2 md:col-start-1">
-          <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60 sticky top-32">
+          <h3 className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 sticky top-32">
             Archive
-          </div>
+          </h3>
         </div>
-        <ul className="col-span-12 md:col-span-9 md:col-start-4 divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
-          {archive.map((p) => (
-            <ArchiveRow key={p.title} project={p} />
-          ))}
-        </ul>
+        <div className="col-span-12 md:col-span-9 md:col-start-4 reading-surface">
+          <ul className="divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
+            {(showOlder ? archive : archive.slice(0, 3)).map((p) => (
+              <ArchiveRow key={p.title} project={p} />
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setShowOlder((v) => !v)}
+            aria-expanded={showOlder}
+            className={`mt-6 ${actionClass}`}
+          >
+            {showOlder ? "Hide older work" : `Show older work (${archive.length - 3})`}
+          </button>
+        </div>
       </div>
     </section>
+  );
+}
+
+const [spotlight, ...otherPersonal] = personalProjects;
+
+const actionClass =
+  "font-editorial text-xs uppercase tracking-[0.15em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors";
+
+function Spotlight({ project }: { project: PersonalProject }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+      className="mx-auto max-w-6xl mb-32 space-y-10"
+    >
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`View details of ${project.title}`}
+        className={coverClass}
+      >
+        <img
+          src={project.image}
+          alt=""
+          decoding="async"
+          className={`${imageClass} aspect-video`}
+        />
+      </button>
+      <div className="reading-surface grid md:grid-cols-2 gap-8 items-start">
+        <h4 className="font-display text-4xl sm:text-6xl leading-[1.05] tracking-[-0.02em]">
+          {project.title}
+        </h4>
+        <div className="space-y-6">
+          <p className="font-body text-lg text-[#ede5d0]/85 leading-relaxed">
+            {project.description}
+          </p>
+          <TechList techs={project.techs} />
+          <button type="button" onClick={() => setOpen(true)} className={actionClass}>
+            View details →
+          </button>
+        </div>
+      </div>
+      {open && (
+        <ProjectModal project={project} onClose={() => setOpen(false)} />
+      )}
+    </motion.article>
+  );
+}
+
+function TechList({ techs }: { techs: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-x-3 gap-y-1 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
+      {techs.map((t) => (
+        <span key={t}>{t}</span>
+      ))}
+    </div>
+  );
+}
+
+function CompactProject({ project }: { project: Project }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
+      className="space-y-8"
+    >
+      <WorkCover project={project} />
+      <div className="reading-surface space-y-4">
+        <h4 className="font-display text-2xl sm:text-3xl leading-[1.05] tracking-[-0.02em]">
+          {project.title}
+        </h4>
+        <p className="font-body text-[#ede5d0]/75 leading-relaxed">
+          {project.description}
+        </p>
+        <TechList techs={project.techs} />
+        <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
+          Role / {project.role}
+        </div>
+      </div>
+    </motion.article>
   );
 }
 
 function GroupLabel({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-center gap-4 mb-16">
-      <h3 className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
+      <h3 className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75">
         {children}
       </h3>
       <span className="h-px flex-1 bg-[#ede5d0]/15" />
@@ -195,20 +294,67 @@ function GroupLabel({ children }: { children: ReactNode }) {
   );
 }
 
-function PersonalEntry({
-  project,
-  index,
-}: {
-  project: PersonalProject;
-  index: number;
-}) {
+function WorkCover({ project }: { project: Project }) {
+  const [revealed, setRevealed] = useState(false);
+  const hidden = project.nsfw && !revealed;
+  const image = (
+    <img
+      src={project.image}
+      alt={hidden ? "" : project.title}
+      loading="lazy"
+      decoding="async"
+      className={`w-full h-auto transition-[filter,transform] duration-700 ${
+        hidden ? "blur-2xl scale-110" : project.liveUrl ? "group-hover:scale-[1.02]" : ""
+      }`}
+    />
+  );
+
+  if (hidden) {
+    return (
+      <button
+        type="button"
+        onClick={() => setRevealed(true)}
+        className={coverClass}
+      >
+        {image}
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center bg-[#0a0a0e]/60">
+          <span className="font-display text-xl sm:text-2xl">
+            Blurred: NSFW product
+          </span>
+          <span className="font-editorial text-xs uppercase tracking-[0.15em] border border-[#ede5d0]/60 px-4 py-2.5">
+            Click to view {project.title}
+          </span>
+        </span>
+      </button>
+    );
+  }
+
+  if (!project.liveUrl) {
+    return <div className={coverClass}>{image}</div>;
+  }
+
+  return (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={coverClass}
+    >
+      {image}
+      <span className="absolute bottom-4 right-4 font-editorial text-xs uppercase tracking-[0.2em] text-[#0a0a0e] bg-[#ede5d0]/80 px-3 py-1.5">
+        Visit ↗
+      </span>
+    </a>
+  );
+}
+
+function PersonalEntry({ project }: { project: PersonalProject }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <FeaturedProject
         project={project}
-        code={`P/0${index + 1}`}
-        flip={index % 2 === 1}
+        flip={false}
         onDetails={() => setOpen(true)}
       />
       {open && (
@@ -220,12 +366,10 @@ function PersonalEntry({
 
 function FeaturedProject({
   project,
-  code,
   flip,
   onDetails,
 }: {
   project: Project;
-  code: string;
   flip: boolean;
   onDetails?: () => void;
 }) {
@@ -258,56 +402,27 @@ function FeaturedProject({
             />
           </button>
         ) : (
-          <a
-            href={project.liveUrl ?? "#"}
-            target={project.liveUrl ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className={coverClass}
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              decoding="async"
-              className={`${imageClass} aspect-[4/3]`}
-            />
-            {project.liveUrl && (
-              <span className="absolute bottom-4 right-4 font-editorial text-[10px] uppercase tracking-[0.4em] text-[#0a0a0e] bg-[#ede5d0]/80 px-3 py-1.5">
-                Visit ↗
-              </span>
-            )}
-          </a>
+          <WorkCover project={project} />
         )}
       </div>
 
       <div
         className={`col-span-12 md:col-span-4 ${
           flip ? "md:col-start-2 md:order-1" : "md:col-start-9"
-        } space-y-6`}
+        } space-y-6 reading-surface`}
       >
-        <div className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/60">
-          {code}
-        </div>
         <h4 className="font-display text-3xl sm:text-4xl leading-[1.05] tracking-[-0.02em]">
           {project.title}
         </h4>
         <p className="font-body text-[#ede5d0]/75 leading-relaxed">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
-          {project.techs.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-        <div className="font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
+        <TechList techs={project.techs} />
+        <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
           Role / {project.role}
         </div>
         {onDetails && (
-          <button
-            type="button"
-            onClick={onDetails}
-            className="font-editorial text-[10px] uppercase tracking-[0.3em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors"
-          >
+          <button type="button" onClick={onDetails} className={actionClass}>
             View details →
           </button>
         )}
@@ -340,10 +455,10 @@ function ArchiveRow({ project }: { project: Project }) {
             {project.title}
           </div>
         </div>
-        <div className="hidden sm:block col-span-4 font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60">
+        <div className="hidden sm:block col-span-4 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
           {project.techs.join(" · ")}
         </div>
-        <div className="col-span-5 sm:col-span-2 text-right font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/60 group-hover:text-[#ede5d0] transition-colors">
+        <div className="col-span-5 sm:col-span-2 text-right font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 group-hover:text-[#ede5d0] transition-colors">
           {project.liveUrl ? "Visit ↗" : project.githubUrl ? "Source ↗" : "//"}
         </div>
       </a>

@@ -116,7 +116,7 @@ export function Loader({ active }: { active: boolean }) {
             </div>
 
             <div className="flex w-full flex-col items-center gap-5">
-              <span className="font-editorial text-[10px] uppercase tracking-[0.4em] text-[#ede5d0]/55">
+              <span className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75">
                 Loading your experience
               </span>
 
@@ -133,7 +133,7 @@ export function Loader({ active }: { active: boolean }) {
                 />
               </div>
 
-              <div className="flex w-full justify-between font-editorial text-[10px] uppercase tracking-[0.3em] text-[#ede5d0]/40">
+              <div className="flex w-full justify-between font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
                 <span>WebGL backdrop</span>
                 <span>Bangkok, TH</span>
               </div>
