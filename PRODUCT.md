@@ -37,14 +37,15 @@ Three claims together, none to be dropped in favour of another:
 - Most recent role: Senior Fullstack Developer at Concepts Unlimited Project Management Services, ended September 2026. Based in Bangkok, Thailand. From Myanmar.
 - Professional Work covers for pleasuredome.ai and pleasuredomes.ai are NSFW products: they stay blurred until the visitor chooses to view them.
 - React, TypeScript, Vite and Tailwind. Static site with no backend.
-- Professional Work project entries currently state the role "Frontend Engineer"; personal projects state "Fullstack".
+- Roles on Professional Work: Fullstack Engineer on pleasuredome.ai and pleasuredomes.ai, Frontend Engineer on Rabbit Reader. Personal projects: Fullstack.
 
 ## Brand Commitments
 
 - Name shown as "Khant".
-- The animated WebGL tunnel backdrop, with its loading screen, must be kept.
+- The backdrop is a 3D "exploded stack" (interface, API, database, AI model) that reacts to scroll, with a loading screen. It replaced the WebGL tunnel.
 - The infinite scroll loop must be kept.
-- The rest of the current look (colours, type, labels) was not named as fixed.
+- Light and dark themes with a header toggle, defaulting to the visitor's system setting; ink, off-white and signal orange; Bricolage Grotesque and Instrument Sans.
+- The stack highlights the layers each project actually uses, with a caption naming the project.
 
 ## Evidence on Hand
 
@@ -63,4 +64,4 @@ Three claims together, none to be dropped in favour of another:
 2. Show the work. Support claims with real projects, screenshots, source and demos.
 3. Say only what is true of Khant's own contribution, and distinguish professional work from personal projects.
 4. Present AI, interface craft and end-to-end delivery as one capability.
-5. The tunnel and the loop are part of the identity; they must not get in the way of reading the work.
+5. The stack and the loop are part of the identity; they must not get in the way of reading the work.

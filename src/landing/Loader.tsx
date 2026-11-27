@@ -9,9 +9,8 @@ const HARD_CAP = 4500;
 const SETTLE = 320;
 
 /**
- * Shown while the WebGL backdrop streams in. The mark is a CSS-3D gyroscope —
- * three rings tumbling on different axes under one shared perspective — so the
- * loading screen for our 3D costs no JavaScript and no second renderer.
+ * Shown while the 3D chunk streams in: four plates settling into a stack, in
+ * CSS only, so the loading screen costs no second renderer.
  *
  * `active` goes false as soon as the tunnel resolves, or is skipped entirely,
  * in which case this never mounts visible at all.
@@ -105,37 +104,22 @@ export function Loader({ active }: { active: boolean }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.65, ease: [0.65, 0, 0.35, 1] }}
-          className="fixed inset-0 z-[100] grid place-items-center bg-[#0a0a0e] text-[#ede5d0]"
+          className="fixed inset-0 z-[100] grid place-items-center bg-paper text-ink"
         >
-          <div className="flex w-[min(340px,72vw)] flex-col items-center gap-10">
-            <div className="gyro" aria-hidden>
-              <span className="gyro__ring gyro__ring--outer" />
-              <span className="gyro__ring gyro__ring--mid" />
-              <span className="gyro__ring gyro__ring--inner" />
-              <span className="gyro__core" />
+          <div className="flex w-[min(300px,70vw)] flex-col items-center gap-10">
+            <div className="plates" aria-hidden>
+              <span />
+              <span />
+              <span />
+              <span />
             </div>
-
-            <div className="flex w-full flex-col items-center gap-5">
-              <span className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75">
-                Loading your experience
-              </span>
-
-              {/* Playfair's oldstyle figures descend — leading-none would drop
-                  them straight onto the bar below. */}
-              <span className="font-display text-[3.25rem] leading-[1.15] tabular-nums text-[#ede5d0]">
-                {String(pct).padStart(3, "0")}
-              </span>
-
-              <div className="relative h-px w-full overflow-hidden bg-[#ede5d0]/15">
-                <div
-                  className="absolute inset-y-0 left-0 bg-[#ede5d0]"
-                  style={{ width: `${pct}%` }}
-                />
+            <div className="w-full space-y-3">
+              <div className="flex items-baseline justify-between font-medium">
+                <span>Assembling the stack</span>
+                <span className="tabular-nums">{pct}%</span>
               </div>
-
-              <div className="flex w-full justify-between font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
-                <span>WebGL backdrop</span>
-                <span>Bangkok, TH</span>
+              <div className="h-1 w-full overflow-hidden bg-ink/10">
+                <div className="h-full bg-signal" style={{ width: `${pct}%` }} />
               </div>
             </div>
           </div>

@@ -38,7 +38,7 @@ const featured: Project[] = [
     liveUrl: "https://www.pleasuredome.ai/",
     nsfw: true,
     year: "2024",
-    role: "Frontend Engineer",
+    role: "Fullstack Engineer",
   },
   {
     title: "pleasuredomes.ai",
@@ -49,7 +49,7 @@ const featured: Project[] = [
     liveUrl: "https://www.pleasuredomes.ai/",
     nsfw: true,
     year: "2024",
-    role: "Frontend Engineer",
+    role: "Fullstack Engineer",
   },
   {
     title: "Rabbit Reader",
@@ -129,89 +129,135 @@ const archive: Project[] = [
   },
 ];
 
+const [spotlight, ...otherPersonal] = personalProjects;
+
+const rise = {
+  initial: { opacity: 0, y: 32 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-8%" },
+  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+};
+
 export default function Projects() {
   const [showOlder, setShowOlder] = useState(false);
   return (
-    <section
-      id={Pages.Works}
-      className="relative px-5 sm:px-10 py-32 sm:py-44"
-    >
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-15%" }}
-        transition={{ duration: 1, ease: [0.65, 0, 0.35, 1] }}
-        className="font-display tracking-[-0.03em] leading-[0.92] text-[clamp(2.75rem,9vw,8rem)] text-[#ede5d0] relative z-20 mb-24 max-w-[16ch]"
+    <section id={Pages.Works} className="column py-28">
+      <h2 className="heading">A few things I've shipped.</h2>
+
+      <div
+        data-uses="interface api database ai"
+        data-name={spotlight.title}
+        data-note="Uses all four layers"
+        className="pb-28"
       >
-        A few things I've shipped.
-      </motion.h2>
-
-      <GroupLabel>Featured · Personal project</GroupLabel>
-      <Spotlight project={spotlight} />
-
-      <GroupLabel>Professional Work</GroupLabel>
-      <div className="grid md:grid-cols-2 gap-x-6 gap-y-20 mb-32">
-        {featured
-          .filter((p) => p.nsfw)
-          .map((p) => (
-            <CompactProject key={p.title} project={p} />
-          ))}
+        <GroupLabel>Featured · Personal project</GroupLabel>
+        <ProjectBlock project={spotlight} large />
       </div>
-      <div className="space-y-32 mb-32">
+
+      <div className="pb-28">
+        <GroupLabel>Professional work</GroupLabel>
+        <div
+          data-uses="interface api database"
+          data-name="pleasuredome.ai and pleasuredomes.ai"
+          data-note="My part: interface, API and database"
+          className="grid gap-x-5 gap-y-12 sm:grid-cols-2"
+        >
+          {featured
+            .filter((p) => p.nsfw)
+            .map((p) => (
+              <motion.article key={p.title} {...rise} className="space-y-5">
+                <WorkCover project={p} />
+                <ProjectText project={p} />
+              </motion.article>
+            ))}
+        </div>
         {featured
           .filter((p) => !p.nsfw)
           .map((p) => (
-            <FeaturedProject key={p.title} project={p} flip={false} />
+            <motion.article
+              key={p.title}
+              {...rise}
+              data-uses="interface"
+              data-name={p.title}
+              data-note="My part: the interface"
+              className="mt-16 space-y-5"
+            >
+              <WorkCover project={p} />
+              <ProjectText project={p} />
+            </motion.article>
           ))}
       </div>
 
-      <GroupLabel>Personal Projects</GroupLabel>
-      <div className="space-y-32 mb-32">
+      <div className="space-y-16 pb-28">
+        <GroupLabel>Personal projects</GroupLabel>
         {otherPersonal.map((p) => (
-          <PersonalEntry key={p.title} project={p} />
+          <ProjectBlock key={p.title} project={p} />
         ))}
       </div>
 
-      <div className="grid grid-cols-12 gap-4">
-        <div className="col-span-12 md:col-span-2 md:col-start-1">
-          <h3 className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75 sticky top-32">
-            Archive
-          </h3>
-        </div>
-        <div className="col-span-12 md:col-span-9 md:col-start-4 reading-surface">
-          <ul className="divide-y divide-[#ede5d0]/15 border-y border-[#ede5d0]/15">
-            {(showOlder ? archive : archive.slice(0, 3)).map((p) => (
-              <ArchiveRow key={p.title} project={p} />
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setShowOlder((v) => !v)}
-            aria-expanded={showOlder}
-            className={`mt-6 ${actionClass}`}
-          >
-            {showOlder ? "Hide older work" : `Show older work (${archive.length - 3})`}
-          </button>
-        </div>
+      <div data-uses="interface" data-name="Archive" data-note="Interface work">
+        <GroupLabel>Archive</GroupLabel>
+        <ul className="divide-y divide-ink/20 border-y border-ink/20">
+          {(showOlder ? archive : archive.slice(0, 3)).map((p) => (
+            <ArchiveRow key={p.title} project={p} />
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => setShowOlder((v) => !v)}
+          aria-expanded={showOlder}
+          className="btn mt-6"
+        >
+          {showOlder ? "Hide older work" : `Show older work (${archive.length - 3})`}
+        </button>
       </div>
     </section>
   );
 }
 
-const [spotlight, ...otherPersonal] = personalProjects;
+function GroupLabel({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="mb-8 border-t-2 border-ink pt-3 text-lg font-semibold">
+      {children}
+    </h3>
+  );
+}
 
-const actionClass =
-  "font-editorial text-xs uppercase tracking-[0.15em] border border-[#ede5d0]/30 px-4 py-2.5 hover:bg-[#ede5d0] hover:text-[#0a0a0e] transition-colors";
+function ProjectText({ project, large }: { project: Project; large?: boolean }) {
+  return (
+    <div className="space-y-3">
+      <h4
+        className={`font-display font-bold leading-none tracking-[-0.02em] ${
+          large ? "text-5xl" : "text-3xl"
+        }`}
+      >
+        {project.title}
+      </h4>
+      <p className="max-w-[65ch] leading-relaxed text-ink/80">
+        {project.description}
+      </p>
+      <ul className="flex flex-wrap gap-2">
+        {project.techs.map((t) => (
+          <li key={t} className="border border-ink/25 bg-surface px-2.5 py-1 text-sm">
+            {t}
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-ink/70">Role: {project.role}</p>
+    </div>
+  );
+}
 
-function Spotlight({ project }: { project: PersonalProject }) {
+/** A personal project: cover and button both open the details overlay. */
+function ProjectBlock({ project, large }: { project: PersonalProject; large?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <motion.article
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-      className="mx-auto max-w-6xl mb-32 space-y-10"
+      {...rise}
+      data-uses={large ? undefined : "interface api database"}
+      data-name={project.title}
+      data-note="Interface, API and database"
+      className="space-y-5"
     >
       <button
         type="button"
@@ -222,75 +268,17 @@ function Spotlight({ project }: { project: PersonalProject }) {
         <img
           src={project.image}
           alt=""
+          loading={large ? undefined : "lazy"}
           decoding="async"
-          className={`${imageClass} aspect-video`}
+          className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </button>
-      <div className="reading-surface grid md:grid-cols-2 gap-8 items-start">
-        <h4 className="font-display text-4xl sm:text-6xl leading-[1.05] tracking-[-0.02em]">
-          {project.title}
-        </h4>
-        <div className="space-y-6">
-          <p className="font-body text-lg text-[#ede5d0]/85 leading-relaxed">
-            {project.description}
-          </p>
-          <TechList techs={project.techs} />
-          <button type="button" onClick={() => setOpen(true)} className={actionClass}>
-            View details →
-          </button>
-        </div>
-      </div>
-      {open && (
-        <ProjectModal project={project} onClose={() => setOpen(false)} />
-      )}
+      <ProjectText project={project} large={large} />
+      <button type="button" onClick={() => setOpen(true)} className="btn btn-primary">
+        View details →
+      </button>
+      {open && <ProjectModal project={project} onClose={() => setOpen(false)} />}
     </motion.article>
-  );
-}
-
-function TechList({ techs }: { techs: string[] }) {
-  return (
-    <div className="flex flex-wrap gap-x-3 gap-y-1 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
-      {techs.map((t) => (
-        <span key={t}>{t}</span>
-      ))}
-    </div>
-  );
-}
-
-function CompactProject({ project }: { project: Project }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-      className="space-y-8"
-    >
-      <WorkCover project={project} />
-      <div className="reading-surface space-y-4">
-        <h4 className="font-display text-2xl sm:text-3xl leading-[1.05] tracking-[-0.02em]">
-          {project.title}
-        </h4>
-        <p className="font-body text-[#ede5d0]/75 leading-relaxed">
-          {project.description}
-        </p>
-        <TechList techs={project.techs} />
-        <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
-          Role / {project.role}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-function GroupLabel({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex items-center gap-4 mb-16">
-      <h3 className="font-editorial text-xs uppercase tracking-[0.2em] text-[#ede5d0]/75">
-        {children}
-      </h3>
-      <span className="h-px flex-1 bg-[#ede5d0]/15" />
-    </div>
   );
 }
 
@@ -303,25 +291,19 @@ function WorkCover({ project }: { project: Project }) {
       alt={hidden ? "" : project.title}
       loading="lazy"
       decoding="async"
-      className={`w-full h-auto transition-[filter,transform] duration-700 ${
-        hidden ? "blur-2xl scale-110" : project.liveUrl ? "group-hover:scale-[1.02]" : ""
+      className={`h-auto w-full transition-[filter,transform] duration-500 ${
+        hidden ? "scale-110 blur-2xl" : project.liveUrl ? "group-hover:scale-[1.02]" : ""
       }`}
     />
   );
 
   if (hidden) {
     return (
-      <button
-        type="button"
-        onClick={() => setRevealed(true)}
-        className={coverClass}
-      >
+      <button type="button" onClick={() => setRevealed(true)} className={coverClass}>
         {image}
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center bg-[#0a0a0e]/60">
-          <span className="font-display text-xl sm:text-2xl">
-            Blurred: NSFW product
-          </span>
-          <span className="font-editorial text-xs uppercase tracking-[0.15em] border border-[#ede5d0]/60 px-4 py-2.5">
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 px-4 text-center text-white">
+          <span className="font-display text-xl font-bold">Blurred: NSFW product</span>
+          <span className="border border-white/70 px-3 py-2 text-sm font-semibold">
             Click to view {project.title}
           </span>
         </span>
@@ -334,150 +316,36 @@ function WorkCover({ project }: { project: Project }) {
   }
 
   return (
-    <a
-      href={project.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={coverClass}
-    >
+    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={coverClass}>
       {image}
-      <span className="absolute bottom-4 right-4 font-editorial text-xs uppercase tracking-[0.2em] text-[#0a0a0e] bg-[#ede5d0]/80 px-3 py-1.5">
+      <span className="absolute bottom-3 right-3 bg-ink px-3 py-1.5 text-sm font-semibold text-paper">
         Visit ↗
       </span>
     </a>
   );
 }
 
-function PersonalEntry({ project }: { project: PersonalProject }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <FeaturedProject
-        project={project}
-        flip={false}
-        onDetails={() => setOpen(true)}
-      />
-      {open && (
-        <ProjectModal project={project} onClose={() => setOpen(false)} />
-      )}
-    </>
-  );
-}
-
-function FeaturedProject({
-  project,
-  flip,
-  onDetails,
-}: {
-  project: Project;
-  flip: boolean;
-  onDetails?: () => void;
-}) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-      className="grid grid-cols-12 gap-4 items-end"
-    >
-      <div
-        className={`col-span-12 md:col-span-7 ${
-          flip ? "md:col-start-6 md:order-2" : "md:col-start-1"
-        }`}
-      >
-        {onDetails ? (
-          <button
-            type="button"
-            onClick={onDetails}
-            aria-label={`View details of ${project.title}`}
-            className={coverClass}
-          >
-            <img
-              src={project.image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={`${imageClass} aspect-video sm:grayscale sm:group-hover:grayscale-0`}
-            />
-          </button>
-        ) : (
-          <WorkCover project={project} />
-        )}
-      </div>
-
-      <div
-        className={`col-span-12 md:col-span-4 ${
-          flip ? "md:col-start-2 md:order-1" : "md:col-start-9"
-        } space-y-6 reading-surface`}
-      >
-        <h4 className="font-display text-3xl sm:text-4xl leading-[1.05] tracking-[-0.02em]">
-          {project.title}
-        </h4>
-        <p className="font-body text-[#ede5d0]/75 leading-relaxed">
-          {project.description}
-        </p>
-        <TechList techs={project.techs} />
-        <div className="font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
-          Role / {project.role}
-        </div>
-        {onDetails && (
-          <button type="button" onClick={onDetails} className={actionClass}>
-            View details →
-          </button>
-        )}
-      </div>
-    </motion.article>
-  );
-}
-
-const coverClass =
-  "group block w-full relative overflow-hidden bg-[#ede5d0]/5";
-const imageClass =
-  "w-full object-cover transition-[filter,transform] duration-700 group-hover:scale-[1.02]";
+const coverClass = "group relative block w-full overflow-hidden border border-ink bg-surface";
 
 function ArchiveRow({ project }: { project: Project }) {
-  const [hover, setHover] = useState(false);
   return (
-    <li
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className="relative group"
-    >
+    <li>
       <a
         href={project.liveUrl ?? project.githubUrl ?? "#"}
         target="_blank"
         rel="noopener noreferrer"
-        className="grid grid-cols-12 gap-4 items-baseline py-7"
+        className="group flex items-baseline justify-between gap-4 py-5"
       >
-        <div className="col-span-7 sm:col-span-6">
-          <div className="font-display text-2xl sm:text-3xl leading-tight tracking-[-0.02em]">
+        <span>
+          <span className="block font-display text-2xl font-bold group-hover:text-ember">
             {project.title}
-          </div>
-        </div>
-        <div className="hidden sm:block col-span-4 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75">
-          {project.techs.join(" · ")}
-        </div>
-        <div className="col-span-5 sm:col-span-2 text-right font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 group-hover:text-[#ede5d0] transition-colors">
-          {project.liveUrl ? "Visit ↗" : project.githubUrl ? "Source ↗" : "//"}
-        </div>
+          </span>
+          <span className="text-sm text-ink/70">{project.techs.join(" · ")}</span>
+        </span>
+        <span className="shrink-0 text-sm font-semibold">
+          {project.liveUrl ? "Visit ↗" : "Source ↗"}
+        </span>
       </a>
-
-      <motion.div
-        aria-hidden
-        initial={false}
-        animate={{ opacity: hover ? 1 : 0, scale: hover ? 1 : 0.95 }}
-        transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
-        className="pointer-events-none hidden md:block absolute -top-12 right-0 w-64 aspect-[4/3] overflow-hidden border border-[#ede5d0]/20 z-10 bg-[#0a0a0e]"
-      >
-        <img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover grayscale"
-        />
-      </motion.div>
     </li>
   );
 }

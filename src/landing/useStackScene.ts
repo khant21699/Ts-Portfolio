@@ -1,14 +1,14 @@
 import { useEffect, useState, type ComponentType } from "react";
 
-export type TunnelStatus = "loading" | "ready" | "skipped";
+export type SceneStatus = "loading" | "ready" | "skipped";
 
 /**
- * Loads the WebGL tunnel backdrop off the critical path.
+ * Loads the 3D stack backdrop off the critical path.
  *
- * three is ~500 KB, so the shader lives in its own chunk that is only fetched
+ * three is ~500 KB, so the scene lives in its own chunk that is only fetched
  * once the page goes idle. Machines that would not benefit — reduced-motion
- * preferences, no WebGL context — never pay for the request at all and stay on
- * the CSS backdrop.
+ * preferences, no WebGL context — never pay for the request at all and see a
+ * still drawing instead.
  */
 
 function prefersReducedMotion() {
@@ -30,36 +30,36 @@ function hasWebGL() {
 
 // Probed once per page load — creating throwaway GL contexts is not free.
 let supported: boolean | null = null;
-function tunnelSupported() {
+function sceneSupported() {
   if (supported === null) supported = !prefersReducedMotion() && hasWebGL();
   return supported;
 }
 
-export function useTunnel() {
+export function useStackScene() {
   // Resolved synchronously so unsupported machines never flash the loader.
-  const [status, setStatus] = useState<TunnelStatus>(() =>
-    tunnelSupported() ? "loading" : "skipped"
+  const [status, setStatus] = useState<SceneStatus>(() =>
+    sceneSupported() ? "loading" : "skipped"
   );
-  const [Tunnel, setTunnel] = useState<ComponentType | null>(null);
+  const [Scene, setScene] = useState<ComponentType | null>(null);
 
   useEffect(() => {
-    if (!tunnelSupported()) return;
+    if (!sceneSupported()) return;
 
     let cancelled = false;
     const load = () => {
-      import("../Components/ui/tunnel-hero")
+      import("./StackScene")
         .then((m) => {
           if (cancelled) return;
-          setTunnel(() => m.default);
+          setScene(() => m.default);
           setStatus("ready");
         })
         .catch(() => {
-          // Stay on the CSS backdrop rather than stranding the loader.
+          // Show the still drawing rather than stranding the loader.
           if (!cancelled) setStatus("skipped");
         });
     };
 
-    // Wait for idle so the shader chunk never competes with first paint.
+    // Wait for idle so the scene chunk never competes with first paint.
     const ric = (window as any).requestIdleCallback as
       | ((cb: () => void, opts?: { timeout: number }) => number)
       | undefined;
@@ -75,5 +75,5 @@ export function useTunnel() {
     };
   }, []);
 
-  return { Tunnel, status };
+  return { Scene, status };
 }

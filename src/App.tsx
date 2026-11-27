@@ -1,16 +1,17 @@
 import "./App.css";
 import { useEffect, useRef } from "react";
-import { MotionConfig, motion, useTransform } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
-import { Scene } from "./landing/Scene";
+import { Backdrop } from "./landing/Backdrop";
 import { Loader } from "./landing/Loader";
-import { useTunnel } from "./landing/useTunnel";
+import { useStackScene } from "./landing/useStackScene";
 import { scrollToSection, useLenisScroll } from "./landing/useLenisScroll";
 import { Pages } from "./shared";
-import { scrollProgress } from "./landing/scrollState";
+import { Moon, Sun } from "lucide-react";
+import { setTheme, useTheme } from "./landing/theme";
 
 const NAV = [
   { label: "Work", id: Pages.Works },
@@ -44,14 +45,12 @@ function useInertClone() {
 function App() {
   const halfRef = useRef<HTMLDivElement>(null);
   useLenisScroll(halfRef);
+  const theme = useTheme();
+  const other = theme === "dark" ? "light" : "dark";
   const cloneRef = useInertClone();
 
-  // The WebGL backdrop streams in on idle; hold the loading screen until then.
-  const { Tunnel, status } = useTunnel();
-
-  const pct = useTransform(scrollProgress, (p) =>
-    String(Math.round(p * 100)).padStart(3, "0")
-  );
+  // The 3D scene streams in on idle; hold the loading screen until then.
+  const { Scene, status } = useStackScene();
 
   const sections = (
     <>
@@ -64,44 +63,38 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="relative min-h-screen text-[#ede5d0] bg-[#0a0a0e] overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-hidden text-ink">
       <Loader active={status === "loading"} />
-      <Scene tunnel={Tunnel} />
+      <Backdrop Scene={Scene} />
 
-      <header className="fixed top-0 inset-x-0 z-30 flex justify-between items-center gap-4 px-5 sm:px-10 pt-3 pb-8 text-[#ede5d0] bg-gradient-to-b from-[#0a0a0e] from-60% to-transparent">
-        <div className="flex items-center gap-3">
-          <span className="font-display italic text-lg sm:text-xl">Khant</span>
-          <span className="hidden sm:inline font-editorial text-xs uppercase tracking-[0.2em] opacity-70">
-            Fullstack Developer
-          </span>
-        </div>
-        <div className="flex items-center gap-6">
-          <nav aria-label="Sections" className="flex gap-1">
-            {NAV.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.id);
-                }}
-                className="px-2 py-3 font-editorial text-xs uppercase tracking-[0.15em] text-[#ede5d0]/75 hover:text-[#ede5d0] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <span className="hidden md:inline font-editorial text-xs uppercase tracking-[0.2em]">
-            Bangkok, TH
-          </span>
+      <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 bg-gradient-to-b from-paper from-60% to-transparent px-5 pb-8 pt-3 sm:px-10">
+        <span className="font-display text-xl font-extrabold">Khant</span>
+        <div className="flex items-center gap-2">
+        <nav aria-label="Sections" className="flex gap-1">
+          {NAV.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(item.id);
+              }}
+              className="px-3 py-3 text-sm font-semibold hover:text-ember"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          onClick={() => setTheme(other)}
+          aria-label={`Switch to ${other} theme`}
+          className="grid h-11 w-11 place-items-center border border-ink/40 bg-surface hover:border-ink"
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
         </div>
       </header>
-
-      <footer className="fixed bottom-0 inset-x-0 z-30 flex justify-end items-end px-5 sm:px-10 py-5 text-[#ede5d0] pointer-events-none">
-        <motion.span className="font-editorial text-xs uppercase tracking-[0.2em] tabular-nums opacity-60">
-          {pct}
-        </motion.span>
-      </footer>
 
       <main className="relative z-10">
         <div ref={halfRef}>{sections}</div>

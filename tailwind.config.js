@@ -4,21 +4,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
-        mono: ["Space Mono", "monospace"],
-        display: ["Playfair Display", "ui-serif", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
-        editorial: ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["Instrument Sans", "system-ui", "sans-serif"],
+        display: ["Bricolage Grotesque", "system-ui", "sans-serif"],
       },
       colors: {
-        corn: {
-          bg: "#FAFAFA",
-          ink: "#09090B",
-          inkSoft: "#3F3F46",
-          muted: "#E8ECF0",
-          border: "#E4E4E7",
-          accent: "#EC4899",
-        },
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        signal: "#FF5A1F",
+        ember: "rgb(var(--ember) / <alpha-value>)",
       },
       animation: {
         float: "float 20s ease-in-out infinite",
